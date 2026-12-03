@@ -1119,11 +1119,11 @@
             if (year < MIN_YEAR || year > MAX_YEAR) return {};
             if (yearCache[year]) return yearCache[year];
             try {
-                let res = await fetch(`https://odiabhasa.github.io/calendar/${year}.json`);
+                let res = await fetch(`https://imsbg.github.io/odiabhasa/calendar/${year}.json`);
                 let isDedicatedYearFile = res.ok;
 
                 if (!res.ok) {
-                    res = await fetch('https://odiabhasa.github.io/calendar/parba.json');
+                    res = await fetch('https://imsbg.github.io/odiabhasa/calendar/parba.json');
                 }
                 const raw = res.ok ? await res.json() : {};
                 const baseData = raw.data || raw || {};
